@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Live OBD Dashboard</title>
+</head>
+<body>
+
+    <h1>Live OBD Data</h1>
+    <div class="contain">
+
+    <!-- Left column: two rows -->
+    <div class="side-column">
+        <div class="box" style="border-color: green;">
+            <span id="0D">Waiting...</span>
+            <p>Speed (MPH)</p>
+        </div>
+
+        <div class="box" style="border-color: yellow;">
+            <span id="5C">Waiting...</span>
+            <p>Oil (F)</p>
+        </div>
+
+        <div class="box" style="border-color: yellow;">
+            <span id="05">Waiting...</span>
+            <p>Coolant (F)</p>
+        </div>
+
+        <div class="box" style="border-color: green;" >
+            <span id="11">Waiting...</span>
+            <p>Throttle (%)</p>
+        </div>
+    </div>
+
+    <!-- Middle column: full height -->
+     <div class="center-column">
+    <div class="box" style="border-color: red;">
+        <span id="0C">Waiting...</span>
+        <p>RPM</p>
+    </div>
+
+    <div class="box" style="border-color: red;">
+        <span >Waiting...</span>
+        <p>RPM</p>
+    </div>
+    </div>
+
+    <!-- Right column: two rows -->
+    <div class="side-column">
+        
+    </div>
+
+</div>
+    <script>
+        const source = new EventSource('/stream');
+
+        source.onmessage = function(event) {
+          const data = JSON.parse(event.data);
+
+          for (const [pid,value] of Object.entries(data)) {
+            const element = document.getElementById(pid);
+
+            if (element) {
+              element.textContent = value;
+            }
+          }
+        };
+            
+    </script>
+
+</body>
+</html>
